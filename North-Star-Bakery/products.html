@@ -30,6 +30,9 @@
         <img src="bakery-bread_c.png"
              alt="Freshly baked bakery bread">
         <p>
+<button onclick="addFavorite('Signature Bread')">
+  ❤️ Add to Favorites
+</button>
             Enjoy our selection of fresh breads, made for
             everyday meals and special occasions.
         </p>
@@ -53,6 +56,9 @@
             Our pastry selection offers delicious treats
             perfect for breakfast, snacks, or sharing.
         </p>
+        <button onclick="addFavorite('Fresh Pastries')">
+  ❤️ Add to Favorites
+</button>
         <p>Example price range: $2–$6 per pastry.</p>
     </section>
 
@@ -82,6 +88,53 @@
 <footer>
     <p>&copy; 2026 North Star Bakery. All rights reserved.</p>
 </footer>
+
+<section id="favorites-section">
+  <h2>My Bakery Favorites ❤️</h2>
+  <p>Saved favorites: <span id="favorite-count">0</span></p>
+  <ul id="favorite-list"></ul>
+</section>
+
+<script>
+const favorites = [];
+
+function addFavorite(product) {
+  if (!favorites.includes(product)) {
+    favorites.push(product);
+  }
+  displayFavorites();
+}
+
+function removeFavorite(product) {
+  const index = favorites.indexOf(product);
+  if (index !== -1) {
+    favorites.splice(index, 1);
+  }
+  displayFavorites();
+}
+
+function displayFavorites() {
+  document.getElementById("favorite-count").textContent =
+    favorites.length;
+
+  const list = document.getElementById("favorite-list");
+  list.innerHTML = "";
+
+  favorites.forEach(function(product) {
+    const item = document.createElement("li");
+    item.textContent = product + " ";
+
+    const button = document.createElement("button");
+    button.textContent = "Remove";
+    button.onclick = function() {
+      removeFavorite(product);
+    };
+
+    item.appendChild(button);
+    list.appendChild(item);
+  });
+}
+</script>
 
 </body>
 </html>
